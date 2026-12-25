@@ -1,0 +1,6 @@
+{
+  "name": "Red Cap Desk",
+  "description": "An interactive plushie desk companion with tactile care interactions, a focus shift timer, a polaroid photo booth, and a daily stamp punch card.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

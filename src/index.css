@@ -1,0 +1,899 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-linen: #f7f5f2;
+  --color-linen-deep: #efece7;
+  --color-surface: #ffffff;
+  --color-ink: #1f1b1a;
+  --color-ink-muted: #675e5b;
+  --color-hairline: #e5dfd9;
+  --color-crimson: #c82834;
+  --color-crimson-hover: #ad202b;
+  --color-rose-soft: #f29aa6;
+  --color-rose-wash: #fcf0f2;
+  --color-marigold: #e8b838;
+  --color-marigold-wash: #fcf6e4;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-linen);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* ===== Lively plushie animations (compositor-only: transform & opacity) ===== */
+
+/* Playful idle sway & weight shift (replaces stiff standing) */
+@keyframes plush-idle-alive {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.6deg) scale(1, 1);
+  }
+  25% {
+    transform: translateY(-4px) rotate(0deg) scale(0.99, 1.015);
+  }
+  50% {
+    transform: translateY(0px) rotate(1.8deg) scale(1.012, 0.988);
+  }
+  75% {
+    transform: translateY(-3px) rotate(0deg) scale(0.995, 1.01);
+  }
+}
+
+/* Bouncy waddle-walk cycle */
+@keyframes plush-waddle {
+  0% {
+    transform: translateY(0px) rotate(-7.5deg) scale(1.04, 0.94);
+  }
+  25% {
+    transform: translateY(-16px) rotate(-2deg) scale(0.96, 1.05);
+  }
+  50% {
+    transform: translateY(0px) rotate(7.5deg) scale(1.04, 0.94);
+  }
+  75% {
+    transform: translateY(-16px) rotate(2deg) scale(0.96, 1.05);
+  }
+  100% {
+    transform: translateY(0px) rotate(-7.5deg) scale(1.04, 0.94);
+  }
+}
+
+/* Ground shadow bouncing with waddle */
+@keyframes shadow-waddle {
+  0%, 50%, 100% {
+    transform: translateX(-50%) scale(1.06, 1);
+    opacity: 0.28;
+  }
+  25%, 75% {
+    transform: translateX(-50%) scale(0.76, 0.85);
+    opacity: 0.16;
+  }
+}
+
+/* Cozy sipping motion */
+@keyframes plush-drink {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1, 1);
+  }
+  22% {
+    transform: translateY(-3px) rotate(-3deg) scale(1.01, 0.99);
+  }
+  42%, 62% {
+    transform: translateY(-5px) rotate(-6.5deg) scale(0.99, 1.02);
+  }
+  80% {
+    transform: translateY(2px) rotate(1.5deg) scale(1.02, 0.975);
+  }
+}
+
+/* Happy snack munching bounce */
+@keyframes plush-eat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1, 1);
+  }
+  18% {
+    transform: translateY(-5px) rotate(2.5deg) scale(0.97, 1.03);
+  }
+  34% {
+    transform: translateY(2px) rotate(-1.5deg) scale(1.05, 0.94);
+  }
+  50% {
+    transform: translateY(-2px) rotate(1.5deg) scale(0.985, 1.018);
+  }
+  66% {
+    transform: translateY(2px) rotate(-1deg) scale(1.045, 0.95);
+  }
+  82% {
+    transform: translateY(-3px) rotate(0.5deg) scale(0.99, 1.01);
+  }
+}
+
+/* Sleeping horizontally laid out flat right on top of the real bed mattress */
+@keyframes plush-sleep {
+  0%, 100% {
+    transform: translateY(19%) rotate(-88deg) scale(0.8, 0.8);
+  }
+  50% {
+    transform: translateY(18.2%) rotate(-88deg) scale(0.82, 0.785);
+  }
+}
+
+/* Soft breathing swell of the duvet while she sleeps underneath */
+@keyframes duvet-breathe {
+  0%, 100% {
+    transform: translateX(0px) scaleY(1);
+  }
+  50% {
+    transform: translateX(0px) scaleY(1.045);
+  }
+}
+
+/* Pulling the blanket up from foot of bed (shoes -> legs -> torso -> arms -> hands) */
+@keyframes duvet-pull-on {
+  0% {
+    transform: translateX(106px);
+  }
+  26% {
+    transform: translateX(74px);
+  }
+  54% {
+    transform: translateX(40px);
+  }
+  80% {
+    transform: translateX(12px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+/* Untucking the blanket back off (arms/hands -> torso -> legs -> shoes) */
+@keyframes duvet-pull-off {
+  0% {
+    transform: translateX(0px);
+  }
+  28% {
+    transform: translateX(28px);
+  }
+  58% {
+    transform: translateX(62px);
+  }
+  84% {
+    transform: translateX(92px);
+  }
+  100% {
+    transform: translateX(106px);
+  }
+}
+
+/* Happy morning arm-stretch wave */
+@keyframes plush-stretch-body {
+  0% {
+    transform: translateY(10%) rotate(0deg) scale(0.84, 0.84);
+  }
+  38% {
+    transform: translateY(4%) rotate(-2deg) scale(0.81, 0.9);
+  }
+  68% {
+    transform: translateY(5%) rotate(2deg) scale(0.81, 0.89);
+  }
+  100% {
+    transform: translateY(9%) rotate(0deg) scale(0.84, 0.84);
+  }
+}
+
+@keyframes stretch-arm-left {
+  0% {
+    transform: rotate(0deg);
+  }
+  35%, 72% {
+    transform: rotate(138deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes stretch-arm-right {
+  0% {
+    transform: rotate(0deg);
+  }
+  35%, 72% {
+    transform: rotate(-138deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Hands visibly peeking over the white cuff while pulling covers up */
+@keyframes cover-hands-fade {
+  0% {
+    opacity: 0;
+  }
+  12%, 82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Sad begging droop */
+@keyframes plush-sad {
+  0%, 100% {
+    transform: translateY(4px) rotate(-1.5deg) scale(1.01, 0.975);
+  }
+  50% {
+    transform: translateY(7px) rotate(1.5deg) scale(1.02, 0.955);
+  }
+}
+
+/* Angry screaming stomp & jitter */
+@keyframes plush-scream {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(-3deg) scale(1.03, 0.98);
+  }
+  15% {
+    transform: translate(-4px, -7px) rotate(3deg) scale(0.98, 1.05);
+  }
+  30% {
+    transform: translate(4px, 0px) rotate(-3.5deg) scale(1.04, 0.96);
+  }
+  45% {
+    transform: translate(-3px, -6px) rotate(2.5deg) scale(0.99, 1.04);
+  }
+  60% {
+    transform: translate(3px, 1px) rotate(-2deg) scale(1.03, 0.97);
+  }
+  75% {
+    transform: translate(-4px, -5px) rotate(3.5deg) scale(0.98, 1.04);
+  }
+}
+
+@keyframes anger-pulse {
+  0%, 100% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.22);
+  }
+}
+
+/* Living diorama ambient motion */
+@keyframes mote-float {
+  0%, 100% {
+    opacity: 0.15;
+    transform: translate(0px, 0px) scale(0.8);
+  }
+  45% {
+    opacity: 0.72;
+    transform: translate(10px, -18px) scale(1.1);
+  }
+  80% {
+    opacity: 0.3;
+    transform: translate(-6px, -30px) scale(0.9);
+  }
+}
+
+@keyframes curtain-sway {
+  0%, 100% {
+    transform: skewX(0deg) scaleX(1);
+  }
+  50% {
+    transform: skewX(2.4deg) scaleX(1.04);
+  }
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes urgent-vignette {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+/* One-shot tactile tap reactions */
+@keyframes plush-squish {
+  0% {
+    transform: scale(1, 1);
+  }
+  24% {
+    transform: scale(1.08, 0.9) translateY(8px);
+  }
+  56% {
+    transform: scale(0.96, 1.05) translateY(-10px);
+  }
+  80% {
+    transform: scale(1.02, 0.98) translateY(2px);
+  }
+  100% {
+    transform: scale(1, 1) translateY(0px);
+  }
+}
+
+@keyframes plush-wobble {
+  0% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-8deg) translateX(-4px);
+  }
+  44% {
+    transform: rotate(7deg) translateX(4px);
+  }
+  68% {
+    transform: rotate(-4deg) translateX(-2px);
+  }
+  86% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes plush-hop {
+  0% {
+    transform: translateY(0px) scale(1, 1);
+  }
+  18% {
+    transform: translateY(6px) scale(1.07, 0.91);
+  }
+  48% {
+    transform: translateY(-34px) scale(0.94, 1.07);
+  }
+  74% {
+    transform: translateY(4px) scale(1.04, 0.94);
+  }
+  100% {
+    transform: translateY(0px) scale(1, 1);
+  }
+}
+
+@keyframes plush-nod {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  28% {
+    transform: scale(1.02, 0.95) translateY(7px) rotate(2.5deg);
+  }
+  60% {
+    transform: scale(0.99, 1.02) translateY(-3px) rotate(-1deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Prop animations aligned right beside her mouth (110, 129) */
+@keyframes prop-sip {
+  0%, 100% {
+    transform: translate(20px, 16px) rotate(8deg);
+  }
+  38%, 62% {
+    transform: translate(11px, 3px) rotate(-14deg);
+  }
+}
+
+@keyframes prop-munch {
+  0%, 100% {
+    transform: translate(22px, 14px) rotate(8deg);
+  }
+  24% {
+    transform: translate(10px, 6px) rotate(-4deg);
+  }
+  38% {
+    transform: translate(12px, 9px) rotate(0deg);
+  }
+  58% {
+    transform: translate(10px, 6px) rotate(-6deg);
+  }
+  72% {
+    transform: translate(12px, 9px) rotate(2deg);
+  }
+}
+
+/* Articulated 2D limb animations */
+@keyframes sprite-leg-swing-a {
+  0%, 100% {
+    transform: rotate(-16deg) translateY(-4px);
+  }
+  50% {
+    transform: rotate(14deg) translateY(2px);
+  }
+}
+
+@keyframes sprite-leg-swing-b {
+  0%, 100% {
+    transform: rotate(14deg) translateY(2px);
+  }
+  50% {
+    transform: rotate(-16deg) translateY(-4px);
+  }
+}
+
+@keyframes sprite-arm-swing-a {
+  0%, 100% {
+    transform: rotate(18deg);
+  }
+  50% {
+    transform: rotate(-18deg);
+  }
+}
+
+@keyframes sprite-arm-swing-b {
+  0%, 100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes sprite-hold-sip-motion {
+  0%, 100% {
+    transform: rotate(-18deg);
+  }
+  38%, 62% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sprite-hold-munch-motion {
+  0%, 100% {
+    transform: rotate(-16deg);
+  }
+  25%, 58% {
+    transform: rotate(0deg);
+  }
+  38%, 72% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes sprite-pigtail-sway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes sprite-pigtail-hop {
+  0%, 100% {
+    transform: rotate(-4deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(4deg) translateY(-5px);
+  }
+}
+
+@keyframes sprite-head-sip {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  42%, 62% {
+    transform: rotate(-3.5deg) translateY(-1px);
+  }
+}
+
+@keyframes sprite-head-munch {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  32%, 66% {
+    transform: translateY(2.5px);
+  }
+}
+
+@keyframes sprite-mouth-chew {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1.1);
+  }
+}
+
+.sprite-leg-left {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: sprite-leg-swing-a 540ms ease-in-out infinite;
+}
+
+.sprite-leg-right {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: sprite-leg-swing-b 540ms ease-in-out infinite;
+}
+
+.sprite-arm-left {
+  transform-box: fill-box;
+  transform-origin: 82% 14%;
+  animation: sprite-arm-swing-a 540ms ease-in-out infinite;
+}
+
+.sprite-arm-right {
+  transform-box: fill-box;
+  transform-origin: 18% 14%;
+  animation: sprite-arm-swing-b 540ms ease-in-out infinite;
+}
+
+.sprite-hold-sip {
+  transform-origin: 0px 0px;
+  animation: sprite-hold-sip-motion 1.85s ease-in-out infinite;
+}
+
+.sprite-hold-munch {
+  transform-origin: 0px 0px;
+  animation: sprite-hold-munch-motion 1.15s ease-in-out infinite;
+}
+
+.sprite-hold-carry {
+  transform-origin: 0px 0px;
+  transform: rotate(-22deg);
+}
+
+.sprite-pigtail-idle {
+  transform-box: fill-box;
+  transform-origin: 50% 20%;
+  animation: sprite-pigtail-sway 2.8s ease-in-out infinite;
+}
+
+.sprite-pigtail-bounce {
+  transform-box: fill-box;
+  transform-origin: 50% 20%;
+  animation: sprite-pigtail-hop 540ms ease-in-out infinite;
+}
+
+.sprite-head-sip {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: sprite-head-sip 1.85s ease-in-out infinite;
+}
+
+.sprite-head-munch {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: sprite-head-munch 420ms ease-in-out infinite;
+}
+
+.sprite-mouth-chew {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: sprite-mouth-chew 360ms ease-in-out infinite;
+}
+
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(2px) scale(0.8);
+  }
+  35% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) translateX(4px) scale(1.2);
+  }
+}
+
+@keyframes crumb-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 0px) scale(1);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--crumb-dx, 8px), 44px) scale(0.6);
+  }
+}
+
+@keyframes zzz-float {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 8px) scale(0.75) rotate(-8deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(22px, -54px) scale(1.15) rotate(8deg);
+  }
+}
+
+@keyframes floor-ripple {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8);
+  }
+}
+
+@keyframes toss-into-bin {
+  0% {
+    opacity: 1;
+    transform: translate(-24px, -44px) rotate(-18deg) scale(1);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(-4px, -78px) rotate(35deg) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, 8px) rotate(110deg) scale(0.7);
+  }
+}
+
+@keyframes cloud-drift {
+  0%, 100% {
+    transform: translateX(-4px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+}
+
+.animate-toss-into-bin {
+  animation: toss-into-bin 780ms cubic-bezier(0.34, 0.08, 0.68, 0.8) forwards;
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 12s ease-in-out infinite;
+}
+
+@keyframes float-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -52px) scale(0.95);
+  }
+}
+
+@keyframes stamp-press {
+  0% {
+    opacity: 0;
+    transform: scale(1.55) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.animate-plush-idle {
+  animation: plush-idle-alive 3.4s ease-in-out infinite;
+}
+
+.animate-plush-waddle {
+  animation: plush-waddle 540ms ease-in-out infinite;
+}
+
+.animate-shadow-waddle {
+  animation: shadow-waddle 540ms ease-in-out infinite;
+}
+
+.animate-plush-drink {
+  animation: plush-drink 1.85s ease-in-out infinite;
+}
+
+.animate-plush-eat {
+  animation: plush-eat 1.15s ease-in-out infinite;
+}
+
+.animate-plush-sleep {
+  animation: plush-sleep 3.6s ease-in-out infinite;
+}
+
+.animate-duvet-breathe {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: duvet-breathe 3.6s ease-in-out infinite;
+}
+
+.animate-duvet-pull-on {
+  animation: duvet-pull-on 1350ms cubic-bezier(0.25, 0.65, 0.3, 1) forwards;
+}
+
+.animate-duvet-pull-off {
+  animation: duvet-pull-off 1150ms cubic-bezier(0.32, 0.08, 0.45, 0.96) forwards;
+}
+
+.animate-cover-hands {
+  animation: cover-hands-fade 1350ms ease-in-out forwards;
+}
+
+.animate-plush-stretch {
+  animation: plush-stretch-body 1150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sprite-arm-stretch-left {
+  transform-origin: 76px 158px;
+  animation: stretch-arm-left 1150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.sprite-arm-stretch-right {
+  transform-origin: 144px 158px;
+  animation: stretch-arm-right 1150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-plush-sad {
+  animation: plush-sad 2.1s ease-in-out infinite;
+}
+
+.animate-plush-scream {
+  animation: plush-scream 480ms ease-in-out infinite;
+}
+
+.animate-anger-pulse {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: anger-pulse 520ms ease-in-out infinite;
+}
+
+.animate-mote-float {
+  animation: mote-float 6.8s ease-in-out infinite;
+}
+
+.animate-curtain-sway {
+  transform-origin: top center;
+  animation: curtain-sway 5.6s ease-in-out infinite;
+}
+
+.animate-star-twinkle {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: star-twinkle 2.8s ease-in-out infinite;
+}
+
+.animate-urgent-vignette {
+  animation: urgent-vignette 900ms ease-in-out infinite;
+}
+
+.animate-plush-squish {
+  animation: plush-squish 440ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-plush-wobble {
+  animation: plush-wobble 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-plush-hop {
+  animation: plush-hop 540ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-plush-nod {
+  animation: plush-nod 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-prop-sip {
+  transform-box: fill-box;
+  transform-origin: 50% 45%;
+  animation: prop-sip 1.85s ease-in-out infinite;
+}
+
+.animate-prop-munch {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: prop-munch 1.15s ease-in-out infinite;
+}
+
+.animate-steam-rise {
+  animation: steam-rise 1.6s ease-out infinite;
+}
+
+.animate-crumb-fall {
+  animation: crumb-fall 950ms ease-in infinite;
+}
+
+.animate-zzz-float {
+  animation: zzz-float 2.6s ease-out infinite;
+}
+
+.animate-floor-ripple {
+  animation: floor-ripple 520ms ease-out forwards;
+}
+
+.animate-float-pop {
+  animation: float-pop 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-stamp-press {
+  animation: stamp-press 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-plush-idle,
+  .animate-plush-waddle,
+  .animate-shadow-waddle,
+  .animate-plush-drink,
+  .animate-plush-eat,
+  .animate-plush-sleep,
+  .animate-duvet-breathe,
+  .animate-duvet-pull-on,
+  .animate-duvet-pull-off,
+  .animate-cover-hands,
+  .animate-plush-stretch,
+  .sprite-arm-stretch-left,
+  .sprite-arm-stretch-right,
+  .animate-plush-sad,
+  .animate-plush-scream,
+  .animate-anger-pulse,
+  .animate-mote-float,
+  .animate-curtain-sway,
+  .animate-star-twinkle,
+  .animate-urgent-vignette,
+  .animate-plush-squish,
+  .animate-plush-wobble,
+  .animate-plush-hop,
+  .animate-plush-nod,
+  .animate-prop-sip,
+  .animate-prop-munch,
+  .animate-steam-rise,
+  .animate-crumb-fall,
+  .animate-zzz-float,
+  .animate-floor-ripple,
+  .animate-float-pop,
+  .animate-stamp-press,
+  .sprite-leg-left,
+  .sprite-leg-right,
+  .sprite-arm-left,
+  .sprite-arm-right,
+  .sprite-hold-sip,
+  .sprite-hold-munch,
+  .sprite-pigtail-idle,
+  .sprite-pigtail-bounce,
+  .sprite-head-sip,
+  .sprite-head-munch,
+  .sprite-mouth-chew,
+  .animate-toss-into-bin,
+  .animate-cloud-drift {
+    animation: none !important;
+  }
+}
